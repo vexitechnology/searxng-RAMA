@@ -3,11 +3,8 @@
 {% block content %}
 <div class="index home">
   <div class="home-inner">
-    <div class="mark">
-      <span class="glyph" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      </span>
-      <span class="wordmark"><b>searxng</b><span class="sep">/</span>rama<span class="edition">{{ _('private metasearch') }}</span></span>
+    <div class="mark" style="justify-content: center; margin-bottom: 20px;">
+      <img src="{{ url_for('static', filename='themes/simple/img/logo.png') }}" alt="IŠČI" style="height: 85px; width: auto; max-width: 90vw; object-fit: contain;">
     </div>
     {% include 'simple/simple_search.html' %}
     {% include 'simple/categories.html' %}
