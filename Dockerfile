@@ -35,6 +35,7 @@ RUN bash /build/rama/scripts/freeze-version.sh /build/searxng /build/rama
 # assemble the install tree
 RUN mkdir -p /opt/searxng-rama \
     && cp -r /build/searxng/searx /opt/searxng-rama/ \
+    && cp /build/rama/assets/logo.png /opt/searxng-rama/searx/static/themes/simple/img/logo.png \
     && cp /build/searxng/requirements.txt /opt/searxng-rama/
 
 # venv + python deps
