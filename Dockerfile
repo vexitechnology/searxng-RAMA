@@ -50,7 +50,7 @@ RUN set -e; s=/opt/searxng-rama/searx/settings.yml; \
     sed -i 's/port: 8888/port: 8855/' "$s"; \
     sed -i 's/bind_address: "127.0.0.1"/bind_address: "0.0.0.0"/' "$s"; \
     sed -i 's/instance_name: "SearXNG"/instance_name: "SearXNG RAMA Edition"/' "$s"; \
-    sed -i 's/image_proxy: false/image_proxy: true/' "$s"; \
+    sed -i 's/image_proxy: false/image_proxy: false/' "$s"; \
     sed -i 's/limiter: true/limiter: false/' "$s"
 
 # --- runtime stage ---------------------------------------------------------
