@@ -681,31 +681,37 @@ input.checkbox-onoff[type="checkbox"]:focus-visible{outline:2px solid var(--acce
   html{scroll-behavior:auto}
   *{animation:none!important;transition-duration:.01ms!important}
 }
-/* --- POPRAVEK ZA SIDEBAR PRI SLIKAH (RAČUNALNIK IN TELEFON) --- */
-#results.results-images #sidebar,
-#main_results.results-images ~ #sidebar,
-body:has(article.result-images) #sidebar {
+/* --- POPRAVEK ZA PREDOGLED SLIK (.result-detail) IN SIDEBAR --- */
+.result-detail {
   position: fixed !important;
-  top: 70px !important;
-  right: 16px !important;
-  width: 360px !important;
-  max-width: calc(100vw - 32px) !important;
-  max-height: calc(100vh - 90px) !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(680px, 92vw) !important;
+  max-height: 88vh !important;
   overflow-y: auto !important;
-  z-index: 999 !important;
+  z-index: 9999 !important;
   background: var(--surface) !important;
-  border: 1px solid var(--line-2) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6) !important;
+  border: 2px solid var(--accent-fill) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85) !important;
 }
 
-/* Mreža slik naj vedno zasede celotno širino brez stiskanja */
+.result-detail img {
+  max-height: 55vh !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px auto !important;
+  display: block !important;
+  border-radius: 10px !important;
+}
+
+/* Mreža slik naj ostane v čistih stolpcih brez prerivanja */
 #urls:has(article.result-images) {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
-  gap: 10px !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  gap: 12px !important;
 }
 
 @media (max-width: 768px) {
