@@ -681,8 +681,10 @@ input.checkbox-onoff[type="checkbox"]:focus-visible{outline:2px solid var(--acce
   html{scroll-behavior:auto}
   *{animation:none!important;transition-duration:.01ms!important}
 }
-/* --- POPRAVEK ZA PREDOGLED SLIK (.result-detail) IN SIDEBAR --- */
-.result-detail {
+/* --- POPRAVEK ZA PREDOGLED SLIK (BREZ SKAKANJA MREŽE) --- */
+div.detail,
+#results div.detail,
+#main_results div.detail {
   position: fixed !important;
   top: 50% !important;
   left: 50% !important;
@@ -696,9 +698,10 @@ input.checkbox-onoff[type="checkbox"]:focus-visible{outline:2px solid var(--acce
   border-radius: 16px !important;
   padding: 20px !important;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85) !important;
+  margin: 0 !important;
 }
 
-.result-detail img {
+div.detail img {
   max-height: 55vh !important;
   width: auto !important;
   max-width: 100% !important;
@@ -707,11 +710,13 @@ input.checkbox-onoff[type="checkbox"]:focus-visible{outline:2px solid var(--acce
   border-radius: 10px !important;
 }
 
-/* Mreža slik naj ostane v čistih stolpcih brez prerivanja */
+/* Mreža slik naj vedno ostane v miru čez celo širino */
 #urls:has(article.result-images) {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
   gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 @media (max-width: 768px) {
@@ -719,3 +724,4 @@ input.checkbox-onoff[type="checkbox"]:focus-visible{outline:2px solid var(--acce
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
